@@ -1,0 +1,31 @@
+name: Build Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Install dependencies and rebuild SQLite for Electron
+        run: npm install
+      - name: Test SQLite native module inside Electron
+        run: npm run smoke:sqlite
+      - name: Build Windows installer
+        run: npm run dist:win
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: DentalClinicManager-3.75-Windows-x64
+          path: dist/*.exe
+          if-no-files-found: error

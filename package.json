@@ -1,0 +1,66 @@
+{
+  "name": "dr-hanie-clinic",
+  "version": "3.78.0",
+  "description": "Offline SQLite dental clinic manager with corrected responsive RTL interface",
+  "license": "UNLICENSED",
+  "author": "Hamed Karimizadeh",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js",
+    "postinstall": "electron-builder install-app-deps",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "smoke:sqlite": "electron scripts/smoke-sqlite.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "8.7.0"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "23.6.0"
+  },
+  "build": {
+    "appId": "ir.hamedkarimizadeh.dentalclinicmanager",
+    "productName": "مدیریت مطب دندانپزشکی",
+    "asar": true,
+    "asarUnpack": [],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "node_modules/**/*",
+      "clinic-logo.jpg",
+      "date-tooth-bg.png",
+      "clinic-header-banner.png",
+      "clinic-header-art.png",
+      "clinic-logo-transparent.png",
+      "letterhead-new.jpg",
+      "letterhead-dr-hanie-2026.png",
+      "fonts/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DentalClinicManager-3.78-Windows-x64-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "مدیریت مطب دندانپزشکی"
+    },
+    "artifactName": "DentalClinicManager-3.78-Windows-x64-Setup.${ext}"
+  }
+}
